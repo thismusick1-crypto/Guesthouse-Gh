@@ -14,9 +14,9 @@ export default function RegionsPage() {
       </div>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="bg-card border border-card-border rounded-xl p-6 animate-pulse">
+            <div key={i} className="bg-card border border-card-border rounded-xl p-4 sm:p-6 animate-pulse">
               <div className="h-5 bg-muted rounded w-2/3 mb-3" />
               <div className="h-3 bg-muted rounded w-1/3 mb-4" />
               <div className="flex flex-wrap gap-2">
@@ -27,15 +27,15 @@ export default function RegionsPage() {
           ))}
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {regions?.map((r) => (
             <div
               key={r.name}
-              className="bg-card border border-card-border rounded-xl p-6 hover:shadow-md transition-shadow"
+              className="bg-card border border-card-border rounded-xl p-4 sm:p-6 hover:shadow-md transition-shadow"
               data-testid={`card-region-${r.name}`}
             >
               <Link href={`/guesthouses?region=${encodeURIComponent(r.name)}`}>
-                <h2 className="text-xl font-bold text-foreground hover:text-[hsl(43,74%,42%)] transition-colors mb-1">
+                <h2 className="text-base sm:text-xl font-bold text-foreground hover:text-[hsl(43,74%,42%)] transition-colors mb-1">
                   {r.name}
                 </h2>
               </Link>

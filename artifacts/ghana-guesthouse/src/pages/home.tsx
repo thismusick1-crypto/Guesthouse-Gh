@@ -120,20 +120,20 @@ export default function HomePage() {
         </div>
 
         {loadingFeatured ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="bg-card border border-card-border rounded-xl overflow-hidden animate-pulse">
-                <div className="h-52 bg-muted" />
-                <div className="p-4 space-y-2">
-                  <div className="h-4 bg-muted rounded w-3/4" />
-                  <div className="h-3 bg-muted rounded w-1/2" />
-                  <div className="h-3 bg-muted rounded w-full" />
+                <div className="h-32 sm:h-52 bg-muted" />
+                <div className="p-2.5 sm:p-4 space-y-2">
+                  <div className="h-3 sm:h-4 bg-muted rounded w-3/4" />
+                  <div className="h-2.5 sm:h-3 bg-muted rounded w-1/2" />
+                  <div className="h-2.5 sm:h-3 bg-muted rounded w-full" />
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
             {featured?.map((g) => (
               <GuesthouseCard key={g.id} guesthouse={g} />
             ))}
