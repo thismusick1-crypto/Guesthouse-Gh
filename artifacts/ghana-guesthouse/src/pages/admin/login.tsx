@@ -55,10 +55,10 @@ export default function AdminLoginPage() {
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
         <div className="text-center mb-8">
           <div className="w-12 h-12 rounded-xl bg-[hsl(214,89%,52%)] flex items-center justify-center mx-auto mb-4 text-white font-bold text-lg">
-            GG
+            GH
           </div>
           <h1 className="text-2xl font-bold text-[hsl(220,80%,15%)]">Admin Login</h1>
-          <p className="text-muted-foreground text-sm mt-1">Ghana Guesthouse Directory</p>
+          <p className="text-muted-foreground text-sm mt-1">Guesthouse Gh</p>
         </div>
 
         {login.isError && (

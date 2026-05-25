@@ -2,7 +2,7 @@ export default function ContactPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold text-foreground mb-4">About Ghana Guesthouse Directory</h1>
+        <h1 className="text-4xl font-bold text-foreground mb-4">About Guesthouse Gh</h1>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
           The trusted online directory connecting travellers to comfortable guesthouses across every region of Ghana.
         </p>
@@ -12,7 +12,7 @@ export default function ContactPage() {
         <div>
           <h2 className="text-xl font-bold text-foreground mb-4">Our Mission</h2>
           <p className="text-foreground/80 leading-relaxed mb-4">
-            Ghana Guesthouse Directory was created to make it easy for travellers — both local and international — to find quality, affordable accommodation across Ghana without the hassle.
+            Guesthouse Gh was created to make it easy for travellers — both local and international — to find quality, affordable accommodation across Ghana without the hassle.
           </p>
           <p className="text-foreground/80 leading-relaxed">
             Every listing includes direct contact details, so you can call or WhatsApp guesthouses immediately. No booking fees, no middlemen — just direct connections.
@@ -29,7 +29,7 @@ export default function ContactPage() {
               "Mobile-friendly for on-the-go searching",
             ].map((item) => (
               <li key={item} className="flex gap-3 text-foreground/80">
-                <span className="text-[hsl(43,74%,42%)] font-bold shrink-0">&#10003;</span>
+                <span className="text-[hsl(214,89%,52%)] font-bold shrink-0">&#10003;</span>
                 <span>{item}</span>
               </li>
             ))}
@@ -37,14 +37,14 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <div className="bg-[hsl(152,46%,18%)] text-white rounded-2xl p-8 text-center">
+      <div className="bg-[hsl(220,80%,15%)] text-white rounded-2xl p-8 text-center">
         <h2 className="text-2xl font-bold mb-2">Want to List Your Guesthouse?</h2>
         <p className="text-white/70 mb-6 max-w-lg mx-auto">
           If you own or manage a guesthouse in Ghana and would like to be listed in our directory, please contact our admin team.
         </p>
         <a
           href="tel:+233201234567"
-          className="inline-block bg-[hsl(43,74%,42%)] hover:bg-[hsl(43,74%,36%)] text-white font-bold px-8 py-3 rounded-xl transition-colors"
+          className="inline-block bg-[hsl(214,89%,52%)] hover:bg-[hsl(214,89%,45%)] text-white font-bold px-8 py-3 rounded-xl transition-colors"
           data-testid="link-contact-admin"
         >
           Contact Us

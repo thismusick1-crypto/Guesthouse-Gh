@@ -41,7 +41,16 @@ A premium travel directory where users can browse and contact guesthouses across
 ## Product
 
 - **Public**: Browse guesthouses by region/city/price/rating, view full details with image gallery and amenities, call directly or WhatsApp from mobile.
-- **Admin** (username: `admin`, password: `ghana2024`): Login, dashboard with stats and charts, manage all listings (add/edit/delete/feature).
+- **Admin** (username: `admin`, password: `ghana2024`): Login, dashboard with stats and charts, manage all listings (add/edit/delete/feature). Admins can upload photos directly from their computer via presigned GCS URLs.
+
+## Image Upload
+
+Images are stored in Replit Object Storage (GCS). Upload flow:
+1. Admin clicks "Upload Photos" on the listing form
+2. Frontend requests a presigned PUT URL from `POST /api/storage/uploads/request-url`
+3. File is uploaded directly to GCS via the presigned URL
+4. The resulting `/api/storage/objects/...` URL is appended to the images list
+5. Images are saved to the DB as a JSONB array when the listing is saved
 
 ## User preferences
 

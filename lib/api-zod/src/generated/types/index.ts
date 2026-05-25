@@ -17,3 +17,5 @@ export * from './guesthouseUpdate';
 export * from './healthStatus';
 export * from './listGuesthousesParams';
 export * from './region';
+export * from './uploadUrlRequest';
+export * from './uploadUrlResponse';

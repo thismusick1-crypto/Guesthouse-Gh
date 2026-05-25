@@ -7,10 +7,10 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div>
             <div className="flex items-center gap-2.5 mb-3">
-              <div className="w-8 h-8 rounded-lg bg-[hsl(214,89%,52%)] flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
-                GG
+              <div className="w-8 h-8 rounded-lg bg-[hsl(214,89%,52%)] flex items-center justify-center text-white font-bold text-xs flex-shrink-0">
+                GH
               </div>
-              <h3 className="text-white font-bold text-base">Ghana Guesthouse Directory</h3>
+              <h3 className="text-white font-bold text-base">Guesthouse Gh</h3>
             </div>
             <p className="text-sm leading-relaxed text-white/55">
               The trusted guide to finding comfortable and affordable guesthouses across all regions of Ghana.
@@ -35,7 +35,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-white/10 mt-8 pt-6 text-center text-xs text-white/35">
-          &copy; {new Date().getFullYear()} Ghana Guesthouse Directory. All rights reserved.
+          &copy; {new Date().getFullYear()} Guesthouse Gh. All rights reserved.
         </div>
       </div>
     </footer>

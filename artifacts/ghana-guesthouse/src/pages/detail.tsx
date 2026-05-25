@@ -31,7 +31,7 @@ export default function DetailPage() {
     return (
       <div className="max-w-5xl mx-auto px-4 py-20 text-center">
         <h2 className="text-xl font-bold text-foreground">Guesthouse not found</h2>
-        <Link href="/guesthouses" className="mt-4 inline-block text-[hsl(43,74%,42%)] text-sm font-semibold">
+        <Link href="/guesthouses" className="mt-4 inline-block text-[hsl(214,89%,52%)] text-sm font-semibold">
           Back to browse
         </Link>
       </div>
@@ -42,7 +42,7 @@ export default function DetailPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <Link href="/guesthouses" className="text-[hsl(43,74%,42%)] text-sm font-semibold hover:underline mb-6 inline-block">
+      <Link href="/guesthouses" className="text-[hsl(214,89%,52%)] text-sm font-semibold hover:underline mb-6 inline-block">
         &larr; Back to all guesthouses
       </Link>
 
@@ -56,7 +56,7 @@ export default function DetailPage() {
             data-testid="img-main"
           />
           {g.featured && (
-            <span className="absolute top-4 left-4 bg-[hsl(43,74%,42%)] text-white text-sm font-semibold px-3 py-1 rounded-full">
+            <span className="absolute top-4 left-4 bg-[hsl(38,92%,50%)] text-white text-sm font-semibold px-3 py-1 rounded-full">
               Featured
             </span>
           )}
@@ -68,7 +68,7 @@ export default function DetailPage() {
                 key={i}
                 onClick={() => setActiveImg(i)}
                 className={`shrink-0 w-20 h-14 rounded-lg overflow-hidden border-2 transition-all ${
-                  activeImg === i ? "border-[hsl(43,74%,42%)]" : "border-transparent opacity-60 hover:opacity-100"
+                  activeImg === i ? "border-[hsl(214,89%,52%)]" : "border-transparent opacity-60 hover:opacity-100"
                 }`}
                 data-testid={`button-thumb-${i}`}
               >
@@ -102,30 +102,12 @@ export default function DetailPage() {
                 {g.amenities.map((amenity) => (
                   <span
                     key={amenity}
-                    className="bg-[hsl(152,46%,20%)]/10 text-[hsl(152,46%,20%)] border border-[hsl(152,46%,20%)]/20 text-sm px-3 py-1 rounded-full"
+                    className="bg-[hsl(214,89%,52%)]/10 text-[hsl(214,89%,45%)] border border-[hsl(214,89%,52%)]/20 text-sm px-3 py-1 rounded-full"
                     data-testid={`badge-amenity-${amenity}`}
                   >
                     {amenity}
                   </span>
                 ))}
-              </div>
-            </div>
-          )}
-
-          {/* Google Maps placeholder */}
-          {g.latitude && g.longitude && (
-            <div className="border-t border-border pt-6">
-              <h2 className="font-bold text-foreground mb-3">Location</h2>
-              <div className="rounded-xl overflow-hidden border border-border h-56 bg-muted flex items-center justify-center">
-                <a
-                  href={`https://maps.google.com/?q=${g.latitude},${g.longitude}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[hsl(43,74%,42%)] font-semibold text-sm hover:underline"
-                  data-testid="link-maps"
-                >
-                  View on Google Maps: {g.city}, {g.region}
-                </a>
               </div>
             </div>
           )}
@@ -135,7 +117,7 @@ export default function DetailPage() {
         <aside className="space-y-4">
           <div className="bg-card border border-card-border rounded-2xl p-6 sticky top-20 shadow-sm">
             <div className="text-center mb-5">
-              <span className="text-3xl font-bold text-[hsl(152,46%,20%)]">
+              <span className="text-3xl font-bold text-[hsl(214,89%,45%)]">
                 GHS {g.pricePerNight.toLocaleString()}
               </span>
               <span className="text-muted-foreground text-sm"> / night</span>
@@ -144,7 +126,7 @@ export default function DetailPage() {
             <div className="space-y-3">
               <a
                 href={`tel:${g.phone}`}
-                className="flex items-center justify-center gap-2 w-full bg-[hsl(152,46%,20%)] hover:bg-[hsl(152,46%,16%)] text-white font-bold py-3 rounded-xl transition-colors"
+                className="flex items-center justify-center gap-2 w-full bg-[hsl(214,89%,52%)] hover:bg-[hsl(214,89%,45%)] text-white font-bold py-3 rounded-xl transition-colors"
                 data-testid="button-call"
               >
                 Call Now
@@ -155,7 +137,7 @@ export default function DetailPage() {
                   href={`https://wa.me/${g.whatsapp.replace(/\D/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full border-2 border-[hsl(152,46%,20%)] text-[hsl(152,46%,20%)] hover:bg-[hsl(152,46%,20%)] hover:text-white font-bold py-3 rounded-xl transition-colors"
+                  className="flex items-center justify-center gap-2 w-full border-2 border-[hsl(214,89%,52%)] text-[hsl(214,89%,52%)] hover:bg-[hsl(214,89%,52%)] hover:text-white font-bold py-3 rounded-xl transition-colors"
                   data-testid="button-whatsapp"
                 >
                   WhatsApp

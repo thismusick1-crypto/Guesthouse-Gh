@@ -53,7 +53,7 @@ export default function HomePage() {
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-4">
             Find Your Perfect{" "}
             <span className="text-[hsl(38,92%,65%)]">Guesthouse</span>
-            <br />in Ghana
+            <br />with Guesthouse Gh
           </h1>
           <p className="text-white/70 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
             Browse trusted guesthouses across all regions of Ghana. Call directly or chat on WhatsApp — no booking fees.
