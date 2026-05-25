@@ -14,10 +14,7 @@ export default function Navbar() {
     <header className="bg-[hsl(220,80%,15%)] text-white shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-[hsl(214,89%,52%)] flex items-center justify-center text-white font-bold text-xs flex-shrink-0">
-              GH
-            </div>
+          <Link href="/" className="flex items-center group">
             <div className="flex flex-col leading-none">
               <span className="text-white font-bold text-base tracking-tight group-hover:text-[hsl(38,92%,65%)] transition-colors">
                 Guesthouse Gh
