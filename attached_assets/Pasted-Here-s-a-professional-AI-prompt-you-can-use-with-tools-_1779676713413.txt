@@ -1,0 +1,158 @@
+Here’s a professional AI prompt you can use with tools like [Bolt.new](https://bolt.new?utm_source=chatgpt.com), [Lovable](https://lovable.dev?utm_source=chatgpt.com), [v0 by Vercel](https://v0.dev?utm_source=chatgpt.com), or any AI website builder to generate the web app:
+
+
+---
+
+Create a modern responsive web application called “Ghana Guesthouse Directory” where users can browse and discover guesthouses across Ghana.
+
+Main Features
+
+Homepage with a clean modern design
+
+Search and filter guesthouses by:
+
+Region
+
+City
+
+Price range
+
+Rating
+
+
+Display guesthouses in card layout with:
+
+Guesthouse image
+
+Name
+
+Location
+
+Phone number
+
+Price per night
+
+Short description
+
+“Call Now” button
+
+
+Clicking a listing opens a detailed page with:
+
+More photos
+
+Full description
+
+Amenities
+
+Contact information
+
+Google Maps location
+
+Booking phone number
+
+
+
+Admin System
+
+Only Admin can login
+
+No public user registration
+
+Admin dashboard should allow:
+
+Add new guesthouse listings
+
+Edit listings
+
+Delete listings
+
+Upload images
+
+Manage featured listings
+
+
+Secure authentication for admin only
+
+
+Design Style
+
+Professional hotel/travel style UI
+
+Mobile-first responsive design
+
+Modern cards with smooth hover animations
+
+Use white, gold, and dark green color palette inspired by Ghana tourism
+
+Fast loading and SEO optimized
+
+
+Tech Stack
+
+Frontend: React + Next.js
+
+Backend: Supabase or Firebase
+
+Database for storing guesthouse listings
+
+Cloud image upload support
+
+Responsive Tailwind CSS design
+
+
+Extra Features
+
+Featured guesthouses section
+
+WhatsApp contact button
+
+Call directly from mobile devices
+
+Lazy loading images
+
+Pagination or infinite scroll
+
+Admin analytics dashboard showing total listings
+
+
+Pages Needed
+
+1. Home Page
+
+
+2. Guesthouse Details Page
+
+
+3. Regions/Cities Page
+
+
+4. Admin Login Page
+
+
+5. Admin Dashboard
+
+
+6. Add/Edit Listing Page
+
+
+7. Contact/About Page
+
+
+
+SEO Requirements
+
+SEO optimized pages
+
+Dynamic meta titles/descriptions
+
+Fast performance
+
+Schema markup for hotels/guesthouses
+
+
+Goal
+
+The platform should help travelers easily find and contact guesthouses in Ghana while allowing only the admin to manage all listings securely.
+
+Make the UI look premium like a modern hotel booking platform.

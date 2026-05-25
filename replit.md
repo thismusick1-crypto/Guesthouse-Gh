@@ -1,10 +1,11 @@
-# [Project name]
+# Ghana Guesthouse Directory
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A premium travel directory where users can browse and contact guesthouses across all regions of Ghana, with a secure admin panel for managing listings.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080)
+- `pnpm --filter @workspace/ghana-guesthouse run dev` — run the frontend (port 19793)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -14,6 +15,7 @@ _Replace the heading above with the project's name, and this line with one sente
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite + Tailwind CSS + wouter
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
@@ -22,23 +24,35 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/api-spec/openapi.yaml` — OpenAPI contract (source of truth)
+- `lib/db/src/schema/guesthouses.ts` — DB schema
+- `artifacts/api-server/src/routes/` — Express route handlers
+- `artifacts/api-server/src/middlewares/adminAuth.ts` — Admin session management
+- `artifacts/ghana-guesthouse/src/pages/` — All frontend pages
+- `artifacts/ghana-guesthouse/src/components/` — Shared UI components
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Admin auth uses in-memory sessions with a Bearer token (stored in localStorage). Simple and effective for a single-admin use case.
+- Token sent via `Authorization: Bearer <token>` header using the shared `setAuthTokenGetter` from `@workspace/api-client-react`.
+- Guesthouse images and amenities stored as JSONB arrays in Postgres.
+- All API routes follow the OpenAPI spec; Orval generates typed React Query hooks and Zod validators.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Public**: Browse guesthouses by region/city/price/rating, view full details with image gallery and amenities, call directly or WhatsApp from mobile.
+- **Admin** (username: `admin`, password: `ghana2024`): Login, dashboard with stats and charts, manage all listings (add/edit/delete/feature).
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Ghana-inspired palette: white backgrounds, gold accents, dark forest green headers.
+- No emojis in the UI.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Admin default credentials: username `admin`, password `ghana2024`. Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` env vars to override.
+- Always run `pnpm --filter @workspace/api-spec run codegen` after changing `openapi.yaml`.
+- Run `pnpm --filter @workspace/db run push` after changing the DB schema.
 
 ## Pointers
 

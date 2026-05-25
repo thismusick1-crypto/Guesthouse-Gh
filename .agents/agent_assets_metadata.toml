@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "KqJTeWPH786GZIYZdyaA4"
+uri = "file://artifacts/ghana-guesthouse/public/images/hero.png"
+type = "image"
+title = "Luxury guesthouse exterior golden hour"
+
+[[generated]]
+id = "5td3jPhL8Dvw7sHYQsWuN"
+uri = "file://artifacts/ghana-guesthouse/public/images/contact.png"
+type = "image"
+title = "Welcoming reception area sunlit"
+
+[[generated]]
+id = "uwjz7tXcLpVkv5kDympeW"
+uri = "file://artifacts/ghana-guesthouse/public/images/fallback.png"
+type = "image"
+title = "Cozy luxury guesthouse bedroom"

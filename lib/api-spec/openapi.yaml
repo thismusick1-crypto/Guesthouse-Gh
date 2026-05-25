@@ -3,13 +3,19 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Ghana Guesthouse Directory API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: guesthouses
+    description: Guesthouse listings
+  - name: regions
+    description: Regions and cities
+  - name: admin
+    description: Admin operations
 paths:
   /healthz:
     get:
@@ -24,6 +30,252 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /guesthouses:
+    get:
+      operationId: listGuesthouses
+      tags: [guesthouses]
+      summary: List guesthouses with optional filters
+      parameters:
+        - name: region
+          in: query
+          schema:
+            type: string
+        - name: city
+          in: query
+          schema:
+            type: string
+        - name: minPrice
+          in: query
+          schema:
+            type: number
+        - name: maxPrice
+          in: query
+          schema:
+            type: number
+        - name: minRating
+          in: query
+          schema:
+            type: number
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 12
+      responses:
+        "200":
+          description: Paginated list of guesthouses
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GuesthouseList"
+    post:
+      operationId: createGuesthouse
+      tags: [guesthouses]
+      summary: Create a new guesthouse (admin only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GuesthouseInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Guesthouse"
+        "401":
+          description: Unauthorized
+
+  /guesthouses/featured:
+    get:
+      operationId: listFeaturedGuesthouses
+      tags: [guesthouses]
+      summary: List featured guesthouses
+      responses:
+        "200":
+          description: Featured guesthouses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Guesthouse"
+
+  /guesthouses/{id}:
+    get:
+      operationId: getGuesthouse
+      tags: [guesthouses]
+      summary: Get guesthouse by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Guesthouse detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Guesthouse"
+        "404":
+          description: Not found
+    put:
+      operationId: updateGuesthouse
+      tags: [guesthouses]
+      summary: Update a guesthouse (admin only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GuesthouseUpdate"
+      responses:
+        "200":
+          description: Updated guesthouse
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Guesthouse"
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteGuesthouse
+      tags: [guesthouses]
+      summary: Delete a guesthouse (admin only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+
+  /guesthouses/{id}/featured:
+    patch:
+      operationId: toggleFeatured
+      tags: [guesthouses]
+      summary: Toggle featured status (admin only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FeaturedToggle"
+      responses:
+        "200":
+          description: Updated guesthouse
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Guesthouse"
+        "401":
+          description: Unauthorized
+
+  /regions:
+    get:
+      operationId: listRegions
+      tags: [regions]
+      summary: List all regions with guesthouse counts
+      responses:
+        "200":
+          description: Regions list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Region"
+
+  /admin/login:
+    post:
+      operationId: adminLogin
+      tags: [admin]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminCredentials"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSession"
+        "401":
+          description: Invalid credentials
+
+  /admin/logout:
+    post:
+      operationId: adminLogout
+      tags: [admin]
+      summary: Admin logout
+      responses:
+        "200":
+          description: Logged out
+
+  /admin/me:
+    get:
+      operationId: getAdminSession
+      tags: [admin]
+      summary: Get current admin session
+      responses:
+        "200":
+          description: Admin session info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSession"
+        "401":
+          description: Not authenticated
+
+  /admin/stats:
+    get:
+      operationId: getAdminStats
+      tags: [admin]
+      summary: Admin analytics/stats
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminStats"
+        "401":
+          description: Unauthorized
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +286,224 @@ components:
       required:
         - status
 
+    Guesthouse:
+      type: object
+      required:
+        - id
+        - name
+        - region
+        - city
+        - description
+        - phone
+        - pricePerNight
+        - rating
+        - featured
+        - images
+        - amenities
+        - createdAt
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        region:
+          type: string
+        city:
+          type: string
+        description:
+          type: string
+        phone:
+          type: string
+        whatsapp:
+          type: ["string", "null"]
+        pricePerNight:
+          type: number
+        rating:
+          type: number
+        featured:
+          type: boolean
+        images:
+          type: array
+          items:
+            type: string
+        amenities:
+          type: array
+          items:
+            type: string
+        latitude:
+          type: ["number", "null"]
+        longitude:
+          type: ["number", "null"]
+        createdAt:
+          type: string
+
+    GuesthouseList:
+      type: object
+      required:
+        - data
+        - total
+        - page
+        - limit
+        - totalPages
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Guesthouse"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+        totalPages:
+          type: integer
+
+    GuesthouseInput:
+      type: object
+      required:
+        - name
+        - region
+        - city
+        - description
+        - phone
+        - pricePerNight
+      properties:
+        name:
+          type: string
+          minLength: 1
+        region:
+          type: string
+        city:
+          type: string
+        description:
+          type: string
+        phone:
+          type: string
+        whatsapp:
+          type: string
+        pricePerNight:
+          type: number
+          minimum: 0
+        rating:
+          type: number
+          minimum: 0
+          maximum: 5
+        featured:
+          type: boolean
+        images:
+          type: array
+          items:
+            type: string
+        amenities:
+          type: array
+          items:
+            type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+
+    GuesthouseUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        region:
+          type: string
+        city:
+          type: string
+        description:
+          type: string
+        phone:
+          type: string
+        whatsapp:
+          type: string
+        pricePerNight:
+          type: number
+        rating:
+          type: number
+        featured:
+          type: boolean
+        images:
+          type: array
+          items:
+            type: string
+        amenities:
+          type: array
+          items:
+            type: string
+        latitude:
+          type: number
+        longitude:
+          type: number
+
+    FeaturedToggle:
+      type: object
+      required:
+        - featured
+      properties:
+        featured:
+          type: boolean
+
+    Region:
+      type: object
+      required:
+        - name
+        - count
+      properties:
+        name:
+          type: string
+        count:
+          type: integer
+        cities:
+          type: array
+          items:
+            type: string
+
+    AdminCredentials:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+
+    AdminSession:
+      type: object
+      required:
+        - authenticated
+        - username
+      properties:
+        authenticated:
+          type: boolean
+        username:
+          type: string
+
+    AdminStats:
+      type: object
+      required:
+        - totalListings
+        - featuredCount
+        - regionBreakdown
+        - recentListings
+      properties:
+        totalListings:
+          type: integer
+        featuredCount:
+          type: integer
+        averagePrice:
+          type: number
+        averageRating:
+          type: number
+        regionBreakdown:
+          type: array
+          items:
+            $ref: "#/components/schemas/Region"
+        recentListings:
+          type: array
+          items:
+            $ref: "#/components/schemas/Guesthouse"
