@@ -236,7 +236,8 @@ export const AdminLoginBody = zod.object({
 
 export const AdminLoginResponse = zod.object({
   "authenticated": zod.boolean(),
-  "username": zod.string()
+  "username": zod.string(),
+  "token": zod.string().optional()
 })
 
 
@@ -245,7 +246,8 @@ export const AdminLoginResponse = zod.object({
  */
 export const GetAdminSessionResponse = zod.object({
   "authenticated": zod.boolean(),
-  "username": zod.string()
+  "username": zod.string(),
+  "token": zod.string().optional()
 })
 
 

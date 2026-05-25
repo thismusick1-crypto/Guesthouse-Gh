@@ -482,6 +482,8 @@ components:
           type: boolean
         username:
           type: string
+        token:
+          type: string
 
     AdminStats:
       type: object

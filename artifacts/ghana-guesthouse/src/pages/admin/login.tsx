@@ -35,8 +35,9 @@ export default function AdminLoginPage() {
       { data },
       {
         onSuccess: (res) => {
-          const token = (res as { token?: string }).token;
-          if (token) setToken(token);
+          if (res.token) {
+            setToken(res.token);
+          }
           queryClient.invalidateQueries({ queryKey: getGetAdminSessionQueryKey() });
           setLocation("/admin");
         },
@@ -45,11 +46,19 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[hsl(152,46%,14%)] flex items-center justify-center px-4">
+    <div
+      className="min-h-screen flex items-center justify-center px-4"
+      style={{
+        background: "linear-gradient(135deg, hsl(220,80%,12%) 0%, hsl(220,80%,20%) 55%, hsl(214,89%,38%) 100%)",
+      }}
+    >
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-[hsl(152,46%,18%)]">Admin Login</h1>
-          <p className="text-muted-foreground text-sm mt-2">Ghana Guesthouse Directory</p>
+          <div className="w-12 h-12 rounded-xl bg-[hsl(214,89%,52%)] flex items-center justify-center mx-auto mb-4 text-white font-bold text-lg">
+            GG
+          </div>
+          <h1 className="text-2xl font-bold text-[hsl(220,80%,15%)]">Admin Login</h1>
+          <p className="text-muted-foreground text-sm mt-1">Ghana Guesthouse Directory</p>
         </div>
 
         {login.isError && (
@@ -65,7 +74,7 @@ export default function AdminLoginPage() {
               {...register("username")}
               type="text"
               autoComplete="username"
-              className="w-full border border-border rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(43,74%,42%)]"
+              className="w-full border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(214,89%,52%)]"
               data-testid="input-username"
             />
             {errors.username && <p className="text-destructive text-xs mt-1">{errors.username.message}</p>}
@@ -76,7 +85,7 @@ export default function AdminLoginPage() {
               {...register("password")}
               type="password"
               autoComplete="current-password"
-              className="w-full border border-border rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(43,74%,42%)]"
+              className="w-full border border-border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[hsl(214,89%,52%)]"
               data-testid="input-password"
             />
             {errors.password && <p className="text-destructive text-xs mt-1">{errors.password.message}</p>}
@@ -84,7 +93,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={login.isPending}
-            className="w-full bg-[hsl(152,46%,20%)] hover:bg-[hsl(152,46%,16%)] disabled:opacity-60 text-white font-bold py-3 rounded-xl transition-colors mt-2"
+            className="w-full bg-[hsl(214,89%,52%)] hover:bg-[hsl(214,89%,45%)] disabled:opacity-60 text-white font-bold py-3 rounded-xl transition-colors mt-2 shadow-md"
             data-testid="button-login"
           >
             {login.isPending ? "Signing in..." : "Sign In"}

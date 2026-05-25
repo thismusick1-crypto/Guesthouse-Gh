@@ -94,6 +94,7 @@ export interface AdminCredentials {
 export interface AdminSession {
   authenticated: boolean;
   username: string;
+  token?: string;
 }
 
 export interface AdminStats {

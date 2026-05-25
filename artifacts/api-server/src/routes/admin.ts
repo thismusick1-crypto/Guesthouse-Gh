@@ -7,6 +7,14 @@ import { AdminLoginBody } from "@workspace/api-zod";
 
 const router = Router();
 
+function getTokenFromRequest(req: import("express").Request): string | undefined {
+  const direct = req.headers["x-session-token"] as string | undefined;
+  if (direct) return direct;
+  const auth = req.headers["authorization"] as string | undefined;
+  if (auth?.startsWith("Bearer ")) return auth.slice(7);
+  return undefined;
+}
+
 function formatGuesthouse(g: typeof guesthousesTable.$inferSelect) {
   return {
     ...g,
@@ -34,7 +42,7 @@ router.post("/admin/login", async (req, res) => {
 });
 
 router.post("/admin/logout", (req, res) => {
-  const token = req.headers["x-session-token"] as string | undefined;
+  const token = getTokenFromRequest(req);
   if (token) destroySession(token);
   res.json({ authenticated: false, username: "" });
 });
